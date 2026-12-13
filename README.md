@@ -12,14 +12,53 @@
 
 Torus File Manager browses your phone, a private workspace, USB drives, SD cards and document providers, with tabs and a split view. Every copy and move is checked with SHA-256 before it is published, deleted files go to a recycle bin, and an encrypted vault keeps private copies. It has no internet permission at all.
 
-- Browse your phone's storage, a private workspace, USB drives, SD cards and document providers, with tabs and a split view
-- Copy and move with SHA-256 checks before anything is published, a recycle bin and a recovery ledger for interrupted transfers
-- Open, browse and create ZIP, 7z, TAR and other archives, and extract RAR files
-- Previews for photos, videos, audio, PDFs and text, with a built-in text editor
-- Search, tags, favourites, duplicate finder, storage analysis and folder comparison
-- An encrypted vault (AES-256-GCM) with optional fingerprint unlock and encrypted backups
-- A fully customisable look: themes, colours, fonts, spacing and motion
-- No internet permission, no adverts, no tracking, no account
+### Browsing
+
+- **Every place your files live:** Phone storage, a private workspace, USB drives, SD cards and document providers such as cloud apps you already have.
+- **Tabs and split view:** Keep several folders open and move files between two side by side.
+- **List or grid:** Thumbnails for photos and videos, file sizes, dates and sorting.
+- **Favourites, tags and recents:** Find the folders and files you use most.
+
+### Safe file handling
+
+- **Checked copies and moves:** Files are copied to a temporary file, checked with SHA-256, and only then given their name. An existing file is never overwritten.
+- **Recycle bin:** Deleted items are kept for 30 days by default and can go back where they came from.
+- **Recovery ledger:** If a transfer is interrupted, the ledger shows what happened and what can be resumed or undone.
+- **Batch rename:** Preview new names before anything changes, and roll back if a step fails.
+
+### Archives and previews
+
+- **Archives:** Browse, extract and verify ZIP, 7z and TAR files, create them, including password-protected AES-256 ZIP files, and extract RAR files.
+- **Previews:** Photos with pinch to zoom, videos, audio, PDF pages and text files.
+- **Text editor:** Edit text files with their encoding and line endings kept, and a review before saving.
+- **Share without hidden details:** Share a copy of a photo with its location and camera details removed.
+
+### Tools
+
+- **Storage analysis:** See what is using your space, folder by folder.
+- **Clear-out helpers:** Large files, duplicates with matching SHA-256, empty folders and old downloads, all reviewed before anything is removed.
+- **Search:** Search by name, type or tag, with an optional on-phone index for speed.
+- **Compare and list folders:** Compare two folders, or export a list of what is in one.
+- **App backups:** Save a copy of an installed app's APK file.
+
+### Encrypted vault
+
+- **Move or copy in:** Importing asks Move or Copy. Move deletes the original once its encrypted copy has been checked, so no plain copy is left behind.
+- **AES-256-GCM:** Private copies are encrypted with a key protected by your password (Argon2id, 64 MB of memory per guess).
+- **Tied to this phone:** The vault is also sealed with a key in your phone's security chip, so vault files copied off the phone cannot be opened or guessed anywhere else.
+- **Limits on wrong passwords:** After three wrong passwords you wait before the next try, rising to 3 hours. You can also choose to erase the vault after 10 wrong passwords in a row.
+- **Fingerprint unlock:** Optional, using your phone's own secure hardware.
+- **Fingerprint step:** Optional, in place of fingerprint unlock. After your password, the phone asks for your fingerprint or screen lock, and only then is the password tried.
+- **Strength meter:** Shows how long a new vault password would hold, against someone with your phone and against a copied backup.
+- **Locks itself:** The vault locks when you leave it or after two minutes of no use, and blocks screenshots.
+- **Encrypted backups:** Back up the vault and restore it on any phone with your password, without ever exposing the files.
+
+### Make it yours
+
+- **Themes:** Obsidian, light, AMOLED, ocean, forest or your own colours, saved as presets you can share.
+- **Text and layout:** Font, text size, corner shape, icon size and spacing.
+- **Motion:** Animation speed, reduced motion and haptic feedback.
+- **App lock:** Optional device authentication whenever you return to the app.
 
 ## Download the Torus File Manager APK
 
