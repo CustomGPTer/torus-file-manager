@@ -1,0 +1,29 @@
+# Torus File Manager 1.0.15 (code 16)
+
+Vault hardening chosen by Jon on 12 December 2026 after a review of the vault code. Developed by Jonathan Jackson ©
+
+## What changed
+
+1. **A deleted wrong-password record no longer resets the count.** The record of wrong tries (`files/vault-guard`) used to count as "no wrong tries" if it was missing. The vault's identity is now stored in a new sealed form, `TORUSV05`, and a vault in that form expects the record to exist: if it has gone, the longest wait (3 hours) applies and the count resumes at nine. The record type is authenticated inside the chip seal, so the identity cannot be relabelled as the older `TORUSV03` to get the old behaviour back. Existing vaults are re-sealed in the new form on their next correct unlock (checked to open before it replaces the old one). `VaultGuard.enforced`, `VaultGuard.ensure()`, `Vault.enforcedIdentity()`.
+2. **Optional fingerprint step** (Vault › "Fingerprint step on unlock", off by default). With it on, the order is: type the vault password, the phone asks for a fingerprint, face or the phone's screen lock, and only then is the password tried. The identity sits inside one more layer (`TORUSV06`) whose key is wrapped by an Android Keystore key (`torus-vault-presence-v1`) that needs user authentication for every use (strong biometric or device credential), so the phone's security chip enforces it, not the app. Turning it on asks twice (lock the layer key, then prove it opens) and changes nothing unless both work. Unlocking with biometrics alone is turned off while the step is on. `VaultPresence.kt`, `Vault.enablePresence/disablePresence/presenceWrapped`.
+   - If the phone's screen lock is removed, Android deletes that key and the vault on the phone can't be opened. Torus then says so and offers "Remove unreadable vault" (two confirmations) so a verified encrypted backup can be restored. Backups made with the step on are ordinary backups and restore anywhere with the password.
+3. **Chip key works only while the phone is unlocked, on Android 15 and later.** New seals use a second Keystore key (`torus-vault-device-v2`, `setUnlockedDeviceRequired(true)`), made and tried once before it is relied on. Android 12 to 14 cannot make or use such a key without a screen lock and delete it when the screen lock is removed (Android's own documentation says to use it only from Android 15), so earlier versions keep the original key (`torus-vault-device-v1`). The sealed record says which key sealed it.
+4. **Import asks Move or Copy, with Move chosen.** Move deletes each original as soon as its encrypted copy has been checked (the vault already compares a SHA-256 of the source with what it encrypted). The original is deleted outright, not sent to the recycle bin, and the gallery index is told. Copy keeps the original, as before. The result says how many were moved and names any original that could not be deleted. `VaultImport.kt`.
+5. **Backups: warning and rating.** The backup confirmation now says a backup is not tied to the phone, that a copied backup can be guessed on a computer with no waiting, and not to leave the file on the phone. If the vault was unlocked with its password in this session it also shows how that password rated and how long a copied backup would hold. The rating is held in memory only; the password is not.
+6. **Password strength meter** under the new-password box (creating a vault and changing its password): a coloured bar, the rating, and two crack times ("Thief with your phone", "Copied backup file"). It is the Password Checker app's engine (same ratings and times), in `check/` (Analyzer, Scenarios, PinModel from Password Checker; PasswordRules is the part of Password Vault's rules the Analyzer uses; StrengthMeter loads the lists). It informs and never blocks; the eight-character minimum is unchanged.
+7. **Clear warning when the vault is not tied to the chip.** If sealing to the security chip has not worked, the Vault screen shows an orange notice, locked or unlocked, until a later unlock succeeds in sealing it (Torus already retried at each unlock).
+
+## New files and dependencies
+
+- `com.nulab-inc:zxcvbn:1.9.0` (zxcvbn4j, MIT), used by the strength meter. Its dictionaries are packaged at the APK root by Gradle; `offline-build.sh` dexes the JAR from `offline-deps/compile-libs` and copies the dictionaries in.
+- `assets/strength/leaked.txt` (UK National Cyber Security Centre's 100,000 most-used passwords, via SecLists, MIT) and `assets/strength/eff_words.txt` (EFF Large Wordlist, CC BY 3.0 US). Notices in `assets/licenses/zxcvbn4j-1.9.0` and `assets/licenses/password-strength-lists`.
+- APK size: about 6.8 MB (was 5.8 MB), from the word lists and zxcvbn.
+
+## Checks
+
+- 224 of 224 JVM tests (8 new in `Release115Test`); lint 0 errors. Run with `LC_ALL=C.UTF-8`.
+- `offline-build.sh` builds and signs with the changes.
+- On an Android 11 emulator, installed over 1.0.14 with the same key: a 1.0.14 vault (`TORUSV03`, no record) opened and became `TORUSV05` with the record created; deleting the record gave "Try again in 3 hours" with the count at nine; the fingerprint step was turned on with the screen-lock PIN (both confirmations), the identity became `TORUSV06`, and unlocking asked for the PIN before the password was tried; Import with Move encrypted a file and deleted the original; the strength meter rated a typed password; removing the phone's screen lock gave the "can't be opened on this phone" message and "Remove unreadable vault" cleared it.
+- Not checked on a device: the Android 15 unlocked-only key (no Android 15 device or emulator was available), and the fingerprint step with an actual fingerprint (the emulator run used the screen-lock PIN).
+
+No new permissions. Package, signing key and data files are unchanged. Vaults written by 1.0.15 are not readable by 1.0.14 or earlier.

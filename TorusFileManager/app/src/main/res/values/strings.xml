@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Torus File Manager</string>
+    <string name="privacy_by_design">Privacy by design</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+    <string name="developer_attribution">Developed by Jonathan Jackson ©</string>
+    <string name="finish_destination_picker">Finish the current destination picker first</string>
+    <string name="reconcile_interrupted_records">Reconcile interrupted records</string>
+    <string name="duplicate_scope">Duplicate scan scope</string>
+    <string name="accessible_local_path">Accessible local folder path</string>
+    <string name="photo_batch_too_large">Photo batch too large</string>
+    <string name="photo_batch_limit">Select at most 200 photos and 2 GiB of input per private batch.</string>
+</resources>

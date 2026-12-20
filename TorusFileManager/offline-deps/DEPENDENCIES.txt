@@ -1,0 +1,13 @@
+Torus File Manager offline build dependencies
+Developed by Jonathan Jackson ©
+
+runtime-libraries.dex is the unchanged external-library dex output of the v1.0.3 release build. It contains third-party runtime classes only, not the earlier Torus activity or application implementation. Runtime resource files are retained from the same release; the prior build-tool metadata was removed so it cannot misdescribe the fallback build.
+
+The compile-libs directory contains the original library JARs needed to type-check this application's source:
+commons-compress 1.27.1, commons-io 2.16.1, commons-codec 1.17.1, commons-lang3 3.16.0, xz 1.10, zip4j 2.11.5 and junrar 7.5.5.
+
+From 1.0.15 the directory also holds zxcvbn 1.9.0 (com.nulab-inc:zxcvbn, MIT), used by the password strength meter. It is not in the preserved dependency dex, so offline-build.sh dexes it from this JAR and copies its dictionary files to the APK root, where the library reads them.
+
+The standard Gradle runtime also includes Kotlin stdlib 2.0.21, annotations 13.0, slf4j-api 1.7.36 and slf4j-nop 1.7.36. The preserved dependency dex contains those same release runtime classes. The optional offline compiler and compiler support libraries come from the user's installed Gradle 8.10.2 distribution and are not shipped in the APK.
+
+Licences for all runtime components are included under app/src/main/assets/licenses. The Gradle project continues to resolve original official dependencies by the same pinned coordinates; these retained binary components are only for the separate SDK fallback.
