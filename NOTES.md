@@ -1,8 +1,5 @@
-Torus File Manager 1.0.16
+## Torus File Manager 1.0.17
 
-New
-- Torus File Manager is now open source under the GNU GPL version 3. Anyone can read the code, check what it does and build it themselves: github.com/CustomGPTer/torus-file-manager
-- About has an "Open source (GPL-3.0)" link that opens the source code and licence.
-- Each release is now checked automatically against the published source, file for file.
+- A pinned folder opens once, and no longer jumps back when the theme or the screen size changes.
 
-Nothing else has changed. Install over your current Torus File Manager to keep everything.
+Installs over the earlier version and keeps everything.
