@@ -7,7 +7,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "uk.jj.torusfilemanager"
     compileSdk = 35
-    defaultConfig { applicationId = "uk.jj.torusfilemanager"; minSdk = 30; targetSdk = 35; versionCode = 17; versionName = "1.0.16"; testInstrumentationRunner = "uk.jj.torusfilemanager.ReleaseInstrumentation" }
+    defaultConfig { applicationId = "uk.jj.torusfilemanager"; minSdk = 30; targetSdk = 35; versionCode = 18; versionName = "1.0.17"; testInstrumentationRunner = "uk.jj.torusfilemanager.ReleaseInstrumentation" }
     signingConfigs {
         create("release") {
             val f = rootProject.file("signing.properties")
