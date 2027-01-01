@@ -47,7 +47,7 @@ This release addresses the revision 9 full quality audit. It retains the existin
 | 37 | Advanced archive, split-view and provider-recovery workflows have contextual help. |
 | 38 | Theme-aware focus outlines, ripple feedback, adaptive card spacing and additional Vault banner separation refine the existing interface without restricting custom colours. |
 | 39 | The 12 independent audit checks are now permanent regressions; 11 further JVM tests and an Android SQLite Unicode assertion cover the new fixes. Existing Android media fixtures and row-binding assertions are retained. |
-| 40 | Build, signature, manifest and regression gates are documented in the release handover, including actual standard Gradle/lint results. |
+| 40 | Build, signature, manifest and regression gates are checked for every release, including the standard Gradle and lint results. |
 
 Thumbnail previews remain local and memory-only within Torus. Native image/video support depends on Android's media decoders and the actual file, and local system media services may keep their own cache. Torus does not automatically request previews from unknown or remote providers. There are no added runtime libraries or permissions.
 

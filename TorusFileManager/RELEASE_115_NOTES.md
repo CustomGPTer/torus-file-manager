@@ -1,6 +1,6 @@
 # Torus File Manager 1.0.15 (code 16)
 
-Vault hardening chosen by Jon on 12 December 2026 after a review of the vault code. Developed by Jonathan Jackson ©
+Vault hardening, 12 December 2026, after a review of the vault code. Developed by Jonathan Jackson ©
 
 ## What changed
 

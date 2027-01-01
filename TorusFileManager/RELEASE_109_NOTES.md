@@ -12,5 +12,3 @@ Torus File Manager 1.0.9 · version code 10 · Developed by Jonathan Jackson ©
 - Package name, original signing certificate, vault data, privacy settings, original permissions and Torus discovery filter retained. No new runtime library or INTERNET permission.
 
 The application cache remains memory-only. The Android local MediaStore alternative may use the system's own media cache. Unknown/cloud providers are not automatically fetched.
-
-See QUALITY_AUDIT_109.md for the completed code corrections and the verified test scope.

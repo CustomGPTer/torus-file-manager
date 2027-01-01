@@ -1,6 +1,6 @@
 # Torus File Manager 1.0.14 (code 15)
 
-Settings tidy-up requested by Jon on 7 December 2026.
+Settings tidy-up, 7 December 2026. Developed by Jonathan Jackson ©
 
 - Settings › Appearance: the seven custom colour rows (Background, Surface / cards, Accent / folder icons, Primary text, Secondary text, Selected file background, Warning accent) now sit inside a "Custom colours" drop-down row.
 - The drop-down is closed each time the app starts. Tapping the row shows or hides the colours in place (▸ closed, ▾ open) without redrawing or scrolling the screen. While Settings is redrawn in the same session (for example after picking a colour) it stays as the user left it.

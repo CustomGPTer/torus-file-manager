@@ -17,5 +17,3 @@ Torus File Manager 1.0.7 · version code 8 · Developed by Jonathan Jackson ©
 The full Kotlin/JVM regression suite includes new checks for the nine guide pages, tab/location help, storage and control explanations, security facts matching the implemented parameters, and vault round-trip compatibility. The Android instrumentation source includes guided-screen navigation and Vault information screen checks.
 
 For the cryptographic definitions, see NIST FIPS 197 (https://csrc.nist.gov/pubs/fips/197/final), SP 800-38D (https://csrc.nist.gov/pubs/sp/800/38/d/final) and SP 800-132 (https://csrc.nist.gov/pubs/sp/800/132/final). They are references to standard algorithms and techniques, not an independent certification of Torus.
-
-Revision 6's full implementation register remains in IMPLEMENTATION_STATUS.md for historical continuity.
